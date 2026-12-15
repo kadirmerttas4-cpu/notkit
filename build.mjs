@@ -25,4 +25,5 @@ ${p.script?`<script type="module">${p.script}</script>`:""}</body></html>`;
 fs.writeFileSync(out+"/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p=>`<url><loc>${cfg.baseUrl}${p.slug?p.slug+"/":""}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join("")}</urlset>`);
 fs.writeFileSync(out+"/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${cfg.baseUrl}sitemap.xml\n`);
 fs.writeFileSync(out+"/.nojekyll", "");
+const ink = fs.readFileSync("site/assets/indexnow.txt","utf8").trim(); fs.writeFileSync(`${out}/${ink}.txt`, ink);
 console.log(`built ${pages.length} pages -> ${out}/`);
