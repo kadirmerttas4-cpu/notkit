@@ -1,0 +1,10 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { weightedAverage, neededFinal, letterFor, gpa, absence } from "../site/assets/calc.js";
+test("weighted average 40/60", () => assert.equal(weightedAverage([{score:50,weight:40},{score:70,weight:60}]), 62));
+test("weights must sum 100", () => assert.throws(() => weightedAverage([{score:50,weight:40},{score:70,weight:50}])));
+test("needed final", () => { const r = neededFinal({midterm:40,midWeight:40,target:50}); assert.equal(r.need, 56.67); assert.ok(r.possible); });
+test("needed final respects finalMin", () => assert.equal(neededFinal({midterm:100,midWeight:40,target:50,finalMin:50}).need, 50));
+test("impossible", () => assert.equal(neededFinal({midterm:0,midWeight:50,target:60}).possible, false));
+test("letters", () => { assert.equal(letterFor(90).letter,"AA"); assert.equal(letterFor(89.99).letter,"BA"); assert.equal(letterFor(10).letter,"FF"); });
+test("gpa", () => assert.deepEqual(gpa([{credit:3,coef:4},{credit:2,coef:2.5}]), {gpa:3.4, credits:5}));
+test("absence", () => assert.deepEqual(absence({weeklyHours:3,weeks:14,limitPct:30,used:10}), {total:42,allowed:12,remaining:2,over:false}));
