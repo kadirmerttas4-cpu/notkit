@@ -1,0 +1,15 @@
+:root{--bg:#f7f7f4;--card:#fff;--ink:#1d2330;--muted:#5b6475;--acc:#2f5bea;--ok:#127a3d;--bad:#b3261e;--line:#e3e3dc}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header,main,footer{max-width:760px;margin:0 auto;padding:16px}
+header a.brand{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}header nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+header nav a{color:var(--muted);text-decoration:none;font-size:14px}header nav a[aria-current]{color:var(--acc);font-weight:600}
+h1{font-size:28px;line-height:1.2;margin:8px 0}.lead{color:var(--muted);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}input,select{width:100%;padding:10px 12px;font-size:17px;border:1px solid #cfd2c8;border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:12px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:16px;cursor:pointer}button.ghost{background:none;color:var(--acc);border:1px solid var(--acc)}
+.result{font-size:20px;font-weight:700;margin-top:12px}.ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}td input,td select{padding:6px 8px;font-size:15px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tools a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);text-decoration:none}.tools a:hover{border-color:var(--acc)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:24px}
+#c td:nth-child(3){width:78px}#c td:nth-child(4),#items td:nth-child(4){width:44px}#c select{min-width:70px}

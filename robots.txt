@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kadirmerttas4-cpu.github.io/notkit/sitemap.xml
